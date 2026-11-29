@@ -23,6 +23,18 @@ Sirven para entrar a la tienda y al dashboard de React. **Solo para desarrollo.*
 
 También hay 15 pedidos de prueba de los clientes (`npm run seed-orders` si se borran).
 
+## Modo en vivo (para la presentación)
+
+En desarrollo, el middleware `src/middlewares/trazas.js` avisa por WebSocket cada petición que atiende el
+servidor: método, ruta, status, milisegundos y las consultas SQL que ejecutó. La presentación de Pweb-React
+(`/presentacion`, tecla **V**) lo usa para mostrar las peticiones reales viajando por las capas.
+
+- Para saber qué SQL corresponde a cada petición se usa `AsyncLocalStorage` de Node.
+- El SQL sale de la opción `verbose` de better-sqlite3 (`src/db/connection.js`). Los textos entre comillas
+  se tapan con `?` antes de enviarlo, así nunca viajan emails ni hashes.
+- `GET /api/presentacion/red` devuelve las IP de la compu en la red local (para el QR del celular).
+- Con `NODE_ENV=production` no se envía nada.
+
 ## Estructura
 
 ```

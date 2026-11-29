@@ -17,6 +17,7 @@ const { notFound, serverError } = require('./src/middlewares/errorHandlers');
 const routes = require('./src/routes');
 const apiRoutes = require('./src/routes/api');
 const ws = require('./src/websocket');
+const { trazarPeticiones } = require('./src/middlewares/trazas');
 
 const app = express();
 const { PORT } = require('./src/config/env');
@@ -33,6 +34,9 @@ app.set("layout", "pages/layouts");
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ----------------------------------  Middlewares  ----------------------------------------------------------//
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// Modo en vivo de la presentación: avisa cada petición por WebSocket (solo en desarrollo)
+app.use(trazarPeticiones);
 
 app.use(express.static("public"));
 

@@ -5,6 +5,7 @@ const productsApiRoutes = require('./productsApiRoutes');
 const categoriesApiRoutes = require('./categoriesApiRoutes');
 const statsApiRoutes = require('./statsApiRoutes');
 const authApiRoutes = require('./authApiRoutes');
+const presentacionApiRoutes = require('./presentacionApiRoutes');
 
 const router = express.Router();
 
@@ -22,6 +23,7 @@ router.use('/products', productsApiRoutes);
 router.use('/categories', categoriesApiRoutes);
 router.use('/stats', statsApiRoutes);
 router.use('/auth', authApiRoutes);
+router.use('/presentacion', presentacionApiRoutes);
 
 // Errores de la API: responden JSON en vez de renderizar vistas
 router.use(apiNotFound);

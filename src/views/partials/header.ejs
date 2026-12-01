@@ -50,17 +50,18 @@
                     </a>
                     </div>
 
-                    <a href="/orders" class="whitespace-nowrap px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-xl transition-colors">Mis pedidos</a>
+                    <%# En celular los textos son más cortos para que entren todos los botones %>
+                    <a href="/orders" class="whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-xl transition-colors"><span class="hidden sm:inline">Mis pedidos</span><span class="sm:hidden">Pedidos</span></a>
 
                     <% if (usuario.role === 'admin') { %>
-                        <a href="/admin" class="whitespace-nowrap px-3 py-1.5 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-xl transition-colors">Administración</a>
+                        <a href="/admin" class="whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-xl transition-colors"><span class="hidden sm:inline">Administración</span><span class="sm:hidden">Admin</span></a>
                     <% } %>
 
                     <span class="hidden lg:inline whitespace-nowrap text-sm text-gray-600" id="saludo-usuario">Hola, <strong><%= usuario.name %></strong></span>
 
                     <form action="/logout" method="POST">
-                        <button type="submit" class="whitespace-nowrap px-3.5 py-1.5 text-sm font-semibold text-red-700 bg-red-50 hover:bg-red-100 rounded-xl transition-colors cursor-pointer">
-                            Cerrar sesión
+                        <button type="submit" class="whitespace-nowrap px-2 sm:px-3.5 py-1.5 text-sm font-semibold text-red-700 bg-red-50 hover:bg-red-100 rounded-xl transition-colors cursor-pointer">
+                            <span class="hidden sm:inline">Cerrar sesión</span><span class="sm:hidden">Salir</span>
                         </button>
                     </form>
                 <% } else { %>

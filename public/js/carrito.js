@@ -21,6 +21,46 @@
         setTimeout(() => cartel.remove(), 4000);
     }
 
+    // Muestra el stock nuevo de un producto en todo lo que haya en la página:
+    // tarjetas, página del producto y filas del carrito. La usan el fetch de abajo (quien agregó)
+    // y el WebSocket de layouts.ejs (todos los demás navegadores, mensaje "stock-update").
+    window.actualizarStock = function (productId, stock) {
+        const agotado = stock <= 0;
+
+        // Tarjetas y página del producto: <... data-producto="id">
+        document.querySelectorAll('[data-producto="' + productId + '"]').forEach((producto) => {
+            const numero = producto.querySelector('[data-stock]');
+            if (numero) {
+                numero.textContent = stock;
+                // El renglón "Stock: N" se pone rojo si no queda
+                numero.parentElement.classList.toggle('text-red-500', agotado);
+                numero.parentElement.classList.toggle('text-gray-700', !agotado);
+            }
+
+            // Se muestra el botón "Agregar" o el de "Sin stock" (atributo hidden)
+            const conStock = producto.querySelector('[data-con-stock]');
+            const sinStock = producto.querySelector('[data-sin-stock]');
+            if (conStock) {
+                conStock.hidden = agotado;
+                const boton = conStock.querySelector('button');
+                if (boton && !agotado) boton.disabled = false;
+            }
+            if (sinStock) sinStock.hidden = !agotado;
+        });
+
+        // Filas del carrito: el texto del stock y el botón + (sin stock no se puede sumar)
+        document.querySelectorAll('[data-product-id="' + productId + '"]').forEach((fila) => {
+            const texto = fila.querySelector('.cart-item-stock');
+            if (texto) texto.textContent = 'Stock: ' + stock;
+            const mas = fila.querySelector('.cart-item-increment-container');
+            if (mas) {
+                mas.innerHTML = agotado
+                    ? '<form><button class="cursor-not-allowed mx-2" type="button" disabled></button></form>'
+                    : '<form action="/cart/increment/' + productId + '" method="POST" class="inline"><button class="cursor-pointer mx-2" type="submit">+</button></form>';
+            }
+        });
+    };
+
     document.addEventListener('submit', async (evento) => {
         const form = evento.target;
         if (form.getAttribute('action') !== '/cart/add') return;
@@ -54,19 +94,9 @@
             const contador = document.getElementById('cart-count');
             if (contador) contador.textContent = datos.count;
 
-            // Stock que se muestra en la tarjeta o en la página del producto
-            const producto = form.closest('[data-producto]');
-            const stock = producto && producto.querySelector('[data-stock]');
-            if (stock) stock.textContent = datos.stock;
-
-            if (datos.stock <= 0) {
-                // Se agotó: el botón queda gris y deshabilitado, igual que "Sin stock" en la vista
-                boton.textContent = 'Sin stock';
-                boton.classList.remove('bg-emerald-500', 'hover:bg-emerald-600', 'bg-gray-600', 'hover:bg-gray-700', 'text-white', 'cursor-pointer');
-                boton.classList.add('bg-gray-300', 'text-gray-600', 'cursor-not-allowed');
-                if (stock) stock.parentElement.classList.replace('text-gray-700', 'text-red-500');
-                return;
-            }
+            // Stock nuevo en la tarjeta o página del producto (si se agotó, queda "Sin stock").
+            // Los otros navegadores lo reciben por WebSocket.
+            window.actualizarStock(form.closest('[data-producto]').getAttribute('data-producto'), datos.stock);
         } catch (error) {
             mostrarMensaje(error.message || 'No se pudo agregar el producto', true);
         }

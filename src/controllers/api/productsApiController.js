@@ -1,5 +1,6 @@
 const productService = require('../../services/productService');
 const { normalizeId } = require('../../utils/normalizeId');
+const { avisarStock } = require('../../services/stockEnVivo');
 
 // GET /api/products
 function list(req, res) {
@@ -47,6 +48,7 @@ function update(req, res) {
         return res.status(400).json({ error: 'Datos inválidos', detalles: resultado.errores });
     }
 
+    avisarStock(id, resultado.producto.stock); // si cambió el stock desde el dashboard, la tienda lo ve al instante
     res.status(200).json(resultado.producto);
 }
 
@@ -65,6 +67,7 @@ function remove(req, res) {
         return res.status(409).json({ error: resultado.conflicto });
     }
 
+    avisarStock(id, 0); // en la tienda queda "Sin stock" hasta que se recargue la página
     res.status(200).json({ message: 'Producto eliminado', producto: resultado.producto });
 }
 

@@ -39,6 +39,13 @@
             ws.onmessage = function (event) {
                 var data = JSON.parse(event.data);
 
+                // Stock en tiempo real: alguien (en cualquier navegador) cambió el stock de un producto.
+                // actualizarStock está en public/js/carrito.js
+                if (data.type === 'stock-update' && window.actualizarStock) {
+                    window.actualizarStock(data.productId, data.stock);
+                    return;
+                }
+
                 // Actualiza el contador del header
                 if (data.type === 'cart-update' || data.type === 'cart-sync') {
                     if (data.count !== undefined) {

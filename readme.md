@@ -56,8 +56,17 @@ src/
   utils/            validaciones
   types/            typedefs JSDoc
   views/            pages/ y partials/ EJS
-  websocket.js      sincronización del carrito en tiempo real
+  websocket.js      tiempo real: carrito (por sesión) y stock (a todos)
 ```
+
+### Tiempo real con WebSocket
+
+- **Carrito**: al agregar, sumar, restar o quitar, el servidor manda `cart-update` (contador del header) y `cart-sync`
+  (página del carrito) **solo a las pestañas de esa sesión**: el WebSocket se asocia a la sesión con la misma cookie de `express-session`.
+- **Stock**: cada cambio de stock (carrito o dashboard) se avisa a **todos** los navegadores con `stock-update`
+  (`src/services/stockEnVivo.js`). Las tarjetas, la página del producto y el carrito actualizan el número y muestran
+  "Agregar" o "Sin stock" sin recargar (`public/js/carrito.js`).
+- **Indicador** de conexión abajo a la derecha y, en desarrollo, las **trazas** del modo en vivo de la presentación.
 
 Regla de capas: `routes → controllers → services → models → db`.
 Los controllers no tocan la base directo; los models no saben de req/res.

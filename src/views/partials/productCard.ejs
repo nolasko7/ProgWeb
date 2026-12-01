@@ -1,6 +1,7 @@
 <%# Tarjeta de producto (home, categorías y búsqueda). Todas las tarjetas miden lo mismo: %>
 <%# el nombre ocupa siempre 2 renglones y el botón queda pegado abajo, así los precios quedan alineados. %>
-<div data-producto class="bg-white border border-gray-200 rounded-2xl p-2 sm:p-3 shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+<%# data-producto: id para que el stock se actualice en tiempo real (public/js/carrito.js) %>
+<div data-producto="<%= producto.id %>" class="bg-white border border-gray-200 rounded-2xl p-2 sm:p-3 shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col">
     <a href="/product/<%= producto.id %>" class="block aspect-square w-full overflow-hidden rounded-xl bg-gray-50 mb-3 sm:mb-4">
         <img
             src="<%= producto.images_main || '/images/images.jpg' %>"
@@ -25,20 +26,18 @@
             Stock: <span data-stock><%= producto.stock %></span>
         </p>
 
+        <%# Los dos botones están siempre; se muestra uno según el stock (el WebSocket los cambia en vivo) %>
         <div class="mt-auto">
-            <% if (producto.stock > 0) { %>
-                <form action="/cart/add" method="POST">
+                <form action="/cart/add" method="POST" data-con-stock <%= producto.stock > 0 ? '' : 'hidden' %>>
                     <input type="hidden" name="productId" value="<%= producto.id %>">
                     <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white text-sm sm:text-base font-semibold py-2 px-2 sm:px-4 rounded-xl transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
                         <img src="/images/Carrito.svg" class="h-5 w-5" alt="">
                         <span>Agregar<span class="hidden sm:inline"> al carrito</span></span>
                     </button>
                 </form>
-            <% } else { %>
-                <button type="button" disabled class="w-full bg-gray-300 text-gray-600 text-sm sm:text-base font-semibold py-2 px-2 sm:px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed">
+                <button type="button" disabled data-sin-stock <%= producto.stock > 0 ? 'hidden' : '' %> class="w-full bg-gray-300 text-gray-600 text-sm sm:text-base font-semibold py-2 px-2 sm:px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed">
                     <span>Sin stock</span>
                 </button>
-            <% } %>
         </div>
     </div>
 </div>

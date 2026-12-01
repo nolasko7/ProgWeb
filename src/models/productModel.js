@@ -177,9 +177,10 @@ function stockUp(id) {
 
 
 
+// Devuelve al stock las unidades que se sacan del carrito (Quitar): suma, no reemplaza
 function stockReload(id , cantidad) {
   return database.prepare(
-    "UPDATE products SET stock = ? WHERE id = ?"
+    "UPDATE products SET stock = stock + ? WHERE id = ?"
   ).run(cantidad , id);
 }
 

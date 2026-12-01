@@ -64,5 +64,5 @@ app.use(notFound);
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 const server = http.createServer(app);
-ws.init(server);
+ws.init(server, session); // el WebSocket usa la misma sesión para saber de quién es cada conexión
 server.listen(PORT, () => console.log("Server is Ready! ☝️🤓"));

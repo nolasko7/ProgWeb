@@ -30,6 +30,11 @@ function getAllProducts() {
     return productsModel.getTodosProductos();
 }
 
+// Todos los productos para la página /products (orden: "asc", "desc" o vacío)
+function getAllProductsOrdenados(orden) {
+    return productsModel.getTodosProductosOrdenados(orden);
+}
+
 function getProductById(id) {
     return productsModel.getProductoPorId(id);
 }
@@ -149,6 +154,7 @@ module.exports = {
     getRelatedProducts,
     getMostRequestedProducts,
     getAllProducts,
+    getAllProductsOrdenados,
     getProductById,
     getProductsByCategory,
     getProductosOrdenados,

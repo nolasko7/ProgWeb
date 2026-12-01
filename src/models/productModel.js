@@ -112,6 +112,19 @@ function getTodosProductos(){
     return database.prepare("SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category").all();
 }
 
+// Todos los productos (con el nombre de su categoría), ordenados por precio si se pide
+// orden: "asc" (menor precio), "desc" (mayor precio) o vacío (orden original, por id)
+function getTodosProductosOrdenados(orden) {
+    const ordenSql = orden === "asc" ? "p.price ASC" : orden === "desc" ? "p.price DESC" : "p.id ASC";
+
+    return database.prepare(`
+        SELECT p.*, c.name AS category_name
+        FROM products p
+        LEFT JOIN categories c ON c.id = p.id_Category
+        ORDER BY ${ordenSql}
+    `).all();
+}
+
 function getProductoPorId(id){
     return database.prepare("SELECT * FROM products WHERE id = ?").get(id);
 }
@@ -216,4 +229,4 @@ function eliminarProducto(id) {
     return database.prepare("DELETE FROM products WHERE id = ?").run(id);
 }
 
-module.exports = { productosRandom, productosMasLlevados, getCategoriaProductos, getTodosProductos, getProductoPorId, productosRandomDelamismaCategoria , stockDown , stockUp , stockReload , ordenarProductos, crearProducto, actualizarProducto, eliminarProducto, contarProductos, getProductosConMenosStock };
+module.exports = { productosRandom, productosMasLlevados, getCategoriaProductos, getTodosProductos, getTodosProductosOrdenados, getProductoPorId, productosRandomDelamismaCategoria , stockDown , stockUp , stockReload , ordenarProductos, crearProducto, actualizarProducto, eliminarProducto, contarProductos, getProductosConMenosStock };

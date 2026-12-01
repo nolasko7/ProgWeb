@@ -2,10 +2,13 @@ const productsService = require('../services/productService');
 const cartService = require('../services/cartService');
 const { contadorCarrito } = require('../models/cartModel');
 const { stockDown } = require('../models/productModel');
-const { broadcast } = require('../websocket');
+const { enviarASesion } = require('../websocket');
+const { avisarStock } = require('../services/stockEnVivo');
 
-// Arma y envía el estado completo del carrito por WS
-function broadcastCart(session) {
+// Arma y envía el estado completo del carrito por WS, solo a las pestañas de esta sesión
+// (el carrito es de cada persona: antes se mandaba a todos y otro navegador veía un carrito ajeno)
+function broadcastCart(req) {
+    const session = req.session;
     const carrito = cartService.getCart(session);
     const items = carrito.map(item => {
         const obj = productsService.getProductById(item.productId);
@@ -23,8 +26,8 @@ function broadcastCart(session) {
     const total = items.reduce((s, i) => s + i.subtotal, 0);
     const count = contadorCarrito(session.carrito);
 
-    broadcast({ type: 'cart-update', count });
-    broadcast({ type: 'cart-sync', items, total, count });
+    enviarASesion(req.sessionID, { type: 'cart-update', count });
+    enviarASesion(req.sessionID, { type: 'cart-sync', items, total, count });
 }
 
 function addToCart(req, res) {
@@ -45,7 +48,8 @@ function addToCart(req, res) {
 
     stockDown(productId);
 
-    broadcastCart(req.session);
+    broadcastCart(req);
+    avisarStock(productId); // todos los navegadores ven el stock nuevo
 
     if (quiereJson) {
         return res.json({
@@ -92,21 +96,24 @@ function cargarCarrito(req, res) {
 function incrementarCantidad(req, res) {
     const productId = Number(req.params.id);
     cartService.incrementQuantity(req.session, productId);
-    broadcastCart(req.session);
+    broadcastCart(req);
+    avisarStock(productId);
     res.redirect('/cart/list');
 }
 
 function decrementarCantidad(req, res) {
     const productId = Number(req.params.id);
     cartService.decrementQuantity(req.session, productId);
-    broadcastCart(req.session);
+    broadcastCart(req);
+    avisarStock(productId);
     res.redirect('/cart/list');
 }
 
 function quitarProducto(req, res) {
     const productId = Number(req.params.id);
     cartService.removeProduct(req.session, productId);
-    broadcastCart(req.session);
+    broadcastCart(req);
+    avisarStock(productId);
     res.redirect('/cart/list');
 }
 

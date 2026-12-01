@@ -3,9 +3,10 @@
 <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200/80 shadow-xs">
 
 
-    <div class="max-w-7xl mx-auto  sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-            <a href="/" class="flex items-center gap-2 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <%# En celular: logo y botones arriba, el buscador abajo ocupando todo el ancho (flex-wrap + order) %>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 sm:flex-nowrap sm:h-16 sm:py-0">
+            <a href="/" class="order-1 flex items-center gap-2 group">
                 <h2 class="text-2xl font-sans tracking-tight">
                     <span class="font-black text-[#44C79A]">Mi</span><span class="text-[#44C79A]">Ecommerce</span>
                 </h2>
@@ -13,14 +14,14 @@
 
 
 
-            <div class="flex items-center justify-center ">
+            <div class="order-3 w-full sm:order-2 sm:w-auto flex items-center justify-center">
 
 
-                <form action="/search" method="GET">
-                    
-                    <input  type="search" name="query" required  placeholder="Buscar un producto"  class="w-xl border border-gray-500 rounded-xl  px-2 h-9 placeholder-gray-400" >
+                <form action="/search" method="GET" class="flex w-full items-center gap-2">
 
-                    <button type="submit" class="my-3 text-gray-50 bg-mist-600 text-center rounded-full py-1 px-3 cursor-pointer transition-colors duration-300 hover:bg-mist-900">Buscar</button>
+                    <input  type="search" name="query" required  placeholder="Buscar un producto"  class="min-w-0 flex-1 sm:w-64 lg:w-xl border border-gray-500 rounded-xl px-2 h-9 placeholder-gray-400" >
+
+                    <button type="submit" class="text-gray-50 bg-mist-600 text-center rounded-full py-1 px-3 cursor-pointer transition-colors duration-300 hover:bg-mist-900">Buscar</button>
 
 
                 </form>
@@ -32,17 +33,17 @@
 
 
 
-            <nav class="flex items-center gap-2 sm:gap-3">
+            <nav class="order-2 sm:order-3 flex items-center gap-1 sm:gap-3">
                 <% const usuario = typeof user !== 'undefined' ? user : null; %>
 
                 <% if (usuario) { %>
                     <%# Carrito: solo usuarios autenticados %>
                     <div>
                     <a href="/cart/list"
-                        class="p-2 text-gray-700 hover:text-white transition-colors rounded-xl hover:bg-emerald-800 flex items-center gap-1.5 text-sm font-medium px-4"
+                        class="p-2 text-gray-700 hover:text-white transition-colors rounded-xl hover:bg-emerald-800 flex items-center gap-1.5 text-sm font-medium px-2 sm:px-4"
                         title="Ver carrito">
                         <img src="/images/Carrito.svg" alt="Carrito" class="w-5 h-5 color">
-                        <span class="hidden sm:inline">Carrito</span>
+                        <span>Carrito</span>
                         <div id="cart-count">
                         <%= typeof contador !== 'undefined' ? contador : 0 %>
                         </div>

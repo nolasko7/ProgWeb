@@ -57,12 +57,15 @@ function remove(req, res) {
         return res.status(400).json({ error: 'El id tiene que ser un número entero positivo' });
     }
 
-    const eliminado = productService.deleteProduct(id);
-    if (!eliminado) {
+    const resultado = productService.deleteProduct(id);
+    if (!resultado) {
         return res.status(404).json({ error: 'Producto no encontrado' });
     }
+    if (resultado.conflicto) {
+        return res.status(409).json({ error: resultado.conflicto });
+    }
 
-    res.status(200).json({ message: 'Producto eliminado', producto: eliminado });
+    res.status(200).json({ message: 'Producto eliminado', producto: resultado.producto });
 }
 
 module.exports = { list, detail, create, update, remove };

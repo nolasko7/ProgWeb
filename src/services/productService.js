@@ -137,7 +137,10 @@ function updateProduct(id, body) {
 }
 
 /**
- * Elimina un producto. Devuelve el producto eliminado o null si no existía.
+ * Elimina un producto. Devuelve:
+ *  - null si no existe
+ *  - { conflicto } si ya figura en pedidos (no se puede borrar sin perder el historial de ventas)
+ *  - { producto } con el producto eliminado
  */
 function deleteProduct(id) {
     const existente = productsModel.getProductoPorId(id);
@@ -145,8 +148,13 @@ function deleteProduct(id) {
         return null;
     }
 
+    const cantidadPedidos = productsModel.contarPedidosDeProducto(id);
+    if (cantidadPedidos > 0) {
+        return { conflicto: `El producto figura en ${cantidadPedidos} pedido(s), así que no se puede eliminar. Podés dejarlo con stock 0.` };
+    }
+
     productsModel.eliminarProducto(id);
-    return existente;
+    return { producto: existente };
 }
 
 module.exports = {

@@ -73,7 +73,7 @@ Los controllers de la API (`src/controllers/api/`) usan los mismos services que 
 | GET | `/api/products/:id` | Detalle de un producto | 200 / 400 / 404 |
 | POST | `/api/products` | Crea un producto | 201 / 400 |
 | PUT | `/api/products/:id` | Modifica un producto (se pueden mandar solo los campos a cambiar) | 200 / 400 / 404 |
-| DELETE | `/api/products/:id` | Elimina un producto | 200 / 404 |
+| DELETE | `/api/products/:id` | Elimina un producto (no se puede si ya figura en pedidos) | 200 / 404 / 409 |
 | GET | `/api/categories` | Listado de categorías | 200 |
 | GET | `/api/categories/:id` | Detalle de una categoría | 200 / 400 / 404 |
 | POST | `/api/categories` | Crea una categoría | 201 / 400 |

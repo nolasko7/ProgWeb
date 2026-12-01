@@ -31,17 +31,31 @@ function addToCart(req, res) {
     const productId = Number(req.body.productId);
     const producto = productsService.getProductById(productId);
 
+    // Si la petición la hizo public/js/carrito.js (fetch con "Accept: application/json"),
+    // respondemos JSON y la página no se recarga. Si es el formulario común, redirect como siempre.
+    const quiereJson = req.accepts(['html', 'json']) === 'json';
+
     if (!producto) {
-        return res.status(404).send('Producto no encontrado');
+        return quiereJson
+            ? res.status(404).json({ error: 'Producto no encontrado' })
+            : res.status(404).send('Producto no encontrado');
     }
 
     const { message } = cartService.addProduct(req.session, productId, producto.name);
-    req.session.flash = message;
 
     stockDown(productId);
 
     broadcastCart(req.session);
 
+    if (quiereJson) {
+        return res.json({
+            message,
+            count: contadorCarrito(req.session.carrito),
+            stock: productsService.getProductById(productId).stock
+        });
+    }
+
+    req.session.flash = message;
     res.redirect(req.get('Referer'));
 }
 

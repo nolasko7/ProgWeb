@@ -38,17 +38,14 @@
 
                 <% if (usuario) { %>
                     <%# Carrito: solo usuarios autenticados %>
-                    <div>
                     <a href="/cart/list"
-                        class="p-2 text-gray-700 hover:text-white transition-colors rounded-xl hover:bg-emerald-800 flex items-center gap-1.5 text-sm font-medium px-2 sm:px-4"
+                        class="flex items-center gap-1.5 whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors"
                         title="Ver carrito">
-                        <img src="/images/Carrito.svg" alt="Carrito" class="w-5 h-5 color">
+                        <img src="/images/Carrito.svg" alt="" class="w-4 h-4">
                         <span>Carrito</span>
-                        <div id="cart-count">
-                        <%= typeof contador !== 'undefined' ? contador : 0 %>
-                        </div>
+                        <%# El contador lo actualiza el WebSocket (layouts.ejs) y el script de carrito.js %>
+                        <span id="cart-count" class="min-w-5 rounded-full bg-white px-1.5 text-center text-xs font-bold text-emerald-700"><%= typeof contador !== 'undefined' ? contador : 0 %></span>
                     </a>
-                    </div>
 
                     <%# En celular los textos son más cortos para que entren todos los botones %>
                     <a href="/orders" class="whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-xl transition-colors"><span class="hidden sm:inline">Mis pedidos</span><span class="sm:hidden">Pedidos</span></a>

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @source "../../views";
+@source "../js"; /* clases de Tailwind usadas desde JavaScript (carrito.js) */
 
 
 /* ============================================================

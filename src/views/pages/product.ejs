@@ -1,5 +1,5 @@
 
-        <div class="max-w-6xl mx-auto py-8 px-4 xl:px-0">
+        <div data-producto class="max-w-6xl mx-auto py-8 px-4 xl:px-0">
 
             <% if (flash) { %>
                 <div class="cartel-agregado bg-emerald-100 border border-emerald-400 text-emerald-800 px-4 py-3 rounded-xl mb-6 inline-flex items-center gap-2 font-semibold">
@@ -62,7 +62,7 @@
                         </span>
                     </p>
                     <p class="text-sm font-bold uppercase tracking-wide text-black mb-4 order-2">
-                        Stock disponible: <%= productoEncontrado.stock %>
+                        Stock disponible: <span data-stock><%= productoEncontrado.stock %></span>
                     </p>
 
 

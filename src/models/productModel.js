@@ -12,7 +12,7 @@ function productosRandom(id){
 
     return [...filtrados]
         .sort(() => Math.random() - 0.5)
-        .slice(0, 5);
+        .slice(0, 6); // 6 para completar la grilla (3 + 3 / 2 + 2 + 2)
 }
 
 function productosRandomDelamismaCategoria(categoria, id){
@@ -103,7 +103,7 @@ function ordenarProductos(categoria, orden) {
 
 
 function productosMasLlevados(){
-    return database.prepare("SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category ORDER BY p.maspedido DESC LIMIT 5").all();
+    return database.prepare("SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.id_Category ORDER BY p.maspedido DESC LIMIT 6").all();
 }
 
 

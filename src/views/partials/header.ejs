@@ -4,8 +4,9 @@
 
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <%# En celular: logo y botones arriba, el buscador abajo ocupando todo el ancho (flex-wrap + order) %>
-        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 sm:flex-nowrap sm:h-16 sm:py-0">
+        <%# En celular y tablet (menos de 1024px): logo y botones arriba, el buscador abajo ocupando todo el ancho (flex-wrap + order). %>
+        <%# Desde 1024px entra todo en una sola fila. %>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 lg:flex-nowrap lg:h-16 lg:py-0">
             <a href="/" class="order-1 flex items-center gap-2 group">
                 <h2 class="text-2xl font-sans tracking-tight">
                     <span class="font-black text-[#44C79A]">Mi</span><span class="text-[#44C79A]">Ecommerce</span>
@@ -14,12 +15,13 @@
 
 
 
-            <div class="order-3 w-full sm:order-2 sm:w-auto flex items-center justify-center">
+            <%# min-w-0: si falta lugar, el buscador se achica (y no empuja los botones fuera de la pantalla) %>
+            <div class="order-3 w-full min-w-0 lg:order-2 lg:w-auto flex items-center justify-center">
 
 
-                <form action="/search" method="GET" class="flex w-full items-center gap-2">
+                <form action="/search" method="GET" class="flex w-full min-w-0 items-center gap-2">
 
-                    <input  type="search" name="query" required  placeholder="Buscar un producto"  class="min-w-0 flex-1 sm:w-64 lg:w-xl border border-gray-500 rounded-xl px-2 h-9 placeholder-gray-400" >
+                    <input  type="search" name="query" required  placeholder="Buscar un producto"  class="min-w-0 flex-1 lg:w-xl border border-gray-500 rounded-xl px-2 h-9 placeholder-gray-400" >
 
                     <button type="submit" class="text-gray-50 bg-mist-600 text-center rounded-full py-1 px-3 cursor-pointer transition-colors duration-300 hover:bg-mist-900">Buscar</button>
 
@@ -33,18 +35,20 @@
 
 
 
-            <nav class="order-2 sm:order-3 flex items-center gap-1 sm:gap-3">
+            <nav class="order-2 lg:order-3 flex items-center gap-1 sm:gap-3">
                 <% const usuario = typeof user !== 'undefined' ? user : null; %>
 
                 <% if (usuario) { %>
                     <%# Carrito: solo usuarios autenticados %>
                     <a href="/cart/list"
-                        class="flex items-center gap-1.5 whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors"
+                        class="flex shrink-0 items-center gap-1.5 whitespace-nowrap pl-2 sm:pl-3 pr-1.5 py-1.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors"
                         title="Ver carrito">
                         <img src="/images/Carrito.svg" alt="" class="w-4 h-4">
                         <span>Carrito</span>
                         <%# El contador lo actualiza el WebSocket (layouts.ejs) y el script de carrito.js. %>
-                        <%# Círculo de 20px con el número centrado (con 2 cifras se estira a lo ancho, sigue redondeado) %>
+                        <%# Círculo de 20px con el número centrado (con 2 cifras se estira a lo ancho, sigue redondeado). %>
+                        <%# El botón tiene a la derecha el mismo padding que arriba y abajo (pr-1.5 = py-1.5): el borde verde rodea parejo al círculo. %>
+                        <%# shrink-0: el header no lo achica (si no, el círculo se salía del botón) %>
                         <span id="cart-count" class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-white px-1 text-xs font-bold leading-none tabular-nums text-emerald-700"><%= typeof contador !== 'undefined' ? contador : 0 %></span>
                     </a>
 
@@ -55,7 +59,8 @@
                         <a href="/admin" class="whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-xl transition-colors"><span class="hidden sm:inline">Administración</span><span class="sm:hidden">Admin</span></a>
                     <% } %>
 
-                    <span class="hidden lg:inline whitespace-nowrap text-sm text-gray-600" id="saludo-usuario">Hola, <strong><%= usuario.name %></strong></span>
+                    <%# El saludo solo entra en pantallas anchas (1280px o más); antes le sacaba lugar al buscador %>
+                    <span class="hidden xl:inline whitespace-nowrap text-sm text-gray-600" id="saludo-usuario">Hola, <strong><%= usuario.name %></strong></span>
 
                     <form action="/logout" method="POST">
                         <button type="submit" class="whitespace-nowrap px-2 sm:px-3.5 py-1.5 text-sm font-semibold text-red-700 bg-red-50 hover:bg-red-100 rounded-xl transition-colors cursor-pointer">

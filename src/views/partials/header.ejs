@@ -43,8 +43,9 @@
                         title="Ver carrito">
                         <img src="/images/Carrito.svg" alt="" class="w-4 h-4">
                         <span>Carrito</span>
-                        <%# El contador lo actualiza el WebSocket (layouts.ejs) y el script de carrito.js %>
-                        <span id="cart-count" class="min-w-5 rounded-full bg-white px-1.5 text-center text-xs font-bold text-emerald-700"><%= typeof contador !== 'undefined' ? contador : 0 %></span>
+                        <%# El contador lo actualiza el WebSocket (layouts.ejs) y el script de carrito.js. %>
+                        <%# Círculo de 20px con el número centrado (con 2 cifras se estira a lo ancho, sigue redondeado) %>
+                        <span id="cart-count" class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-white px-1 text-xs font-bold leading-none tabular-nums text-emerald-700"><%= typeof contador !== 'undefined' ? contador : 0 %></span>
                     </a>
 
                     <%# En celular los textos son más cortos para que entren todos los botones %>

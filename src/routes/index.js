@@ -5,6 +5,7 @@ const productService = require('../services/productService');
 const { getCategorias } = require('../models/categoryModel');
 const { contadorCarrito } = require('../models/cartModel');
 const { requireLogin, requireAdminSession } = require('../middlewares/sessionAuth');
+const { listarProductos } = require('../controllers/productController');
 
 const productRoutes = require('./productRoutes');
 const categoryRoutes = require('./categoryRoutes');
@@ -32,6 +33,7 @@ router.get("/", (req, res) => {
     });
 });
 
+router.get("/products", listarProductos); // todos los productos
 router.use("/search", searchRoutes);
 router.use("/product", productRoutes);
 router.use("/category", categoryRoutes);

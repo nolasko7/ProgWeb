@@ -45,4 +45,19 @@ function obtenerProducto(req, res) {
     });
 }
 
-module.exports = { obtenerProducto };
+// GET /products  — todos los productos (botón "Explorar todos nuestros productos" del inicio)
+function listarProductos(req, res) {
+    const { sort } = req.query;
+
+    const productos = productsService.getAllProductsOrdenados(sort);
+    const contador = contadorCarrito(req.session.carrito);
+
+    res.render("pages/products", {
+        titulo: "Todos los productos",
+        productos,
+        contador,
+        sort: sort || "default"
+    });
+}
+
+module.exports = { obtenerProducto, listarProductos };

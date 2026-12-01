@@ -225,8 +225,13 @@ function getProductosConMenosStock(limite) {
     return database.prepare("SELECT id, name, images_main, stock FROM products ORDER BY stock ASC, name LIMIT ?").all(limite);
 }
 
+// Cuántas veces aparece el producto en pedidos (si aparece, no se puede borrar: lo protege la foreign key)
+function contarPedidosDeProducto(id) {
+    return database.prepare("SELECT COUNT(*) AS total FROM order_items WHERE product_id = ?").get(id).total;
+}
+
 function eliminarProducto(id) {
     return database.prepare("DELETE FROM products WHERE id = ?").run(id);
 }
 
-module.exports = { productosRandom, productosMasLlevados, getCategoriaProductos, getTodosProductos, getTodosProductosOrdenados, getProductoPorId, productosRandomDelamismaCategoria , stockDown , stockUp , stockReload , ordenarProductos, crearProducto, actualizarProducto, eliminarProducto, contarProductos, getProductosConMenosStock };
+module.exports = { productosRandom, productosMasLlevados, getCategoriaProductos, getTodosProductos, getTodosProductosOrdenados, getProductoPorId, productosRandomDelamismaCategoria , stockDown , stockUp , stockReload , ordenarProductos, crearProducto, actualizarProducto, eliminarProducto, contarPedidosDeProducto, contarProductos, getProductosConMenosStock };

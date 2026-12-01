@@ -1,6 +1,6 @@
 <%# Tarjeta de producto (home, categorías y búsqueda). Todas las tarjetas miden lo mismo: %>
 <%# el nombre ocupa siempre 2 renglones y el botón queda pegado abajo, así los precios quedan alineados. %>
-<div class="bg-white border border-gray-200 rounded-2xl p-2 sm:p-3 shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+<div data-producto class="bg-white border border-gray-200 rounded-2xl p-2 sm:p-3 shadow-md hover:shadow-xl transition-all duration-300 h-full flex flex-col">
     <a href="/product/<%= producto.id %>" class="block aspect-square w-full overflow-hidden rounded-xl bg-gray-50 mb-3 sm:mb-4">
         <img
             src="<%= producto.images_main || '/images/images.jpg' %>"
@@ -22,7 +22,7 @@
             <span class="text-xs sm:text-sm font-bold text-gray-500 uppercase">puntos</span>
         </p>
         <p class="text-xs font-bold uppercase tracking-wide mb-4 <%= producto.stock > 0 ? 'text-gray-700' : 'text-red-500' %>">
-            Stock: <%= producto.stock %>
+            Stock: <span data-stock><%= producto.stock %></span>
         </p>
 
         <div class="mt-auto">

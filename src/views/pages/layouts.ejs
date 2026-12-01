@@ -17,9 +17,9 @@
     <%- include('../partials/footer') %>
 
     <!-- Indicador de conexión WebSocket -->
-    <div id="ws-status" style="position:fixed;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:#1e1e1e;color:#fff;font-size:13px;font-family:sans-serif;z-index:9999;opacity:0.85;">
+    <div id="ws-status" class="p-2 sm:px-3 sm:py-1.5" title="Estado de la conexión en tiempo real" style="position:fixed;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;border-radius:20px;background:#1e1e1e;color:#fff;font-size:13px;font-family:sans-serif;z-index:9999;opacity:0.85;">
         <span id="ws-dot" style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></span>
-        <span id="ws-text">Desconectado</span>
+        <span id="ws-text" class="hidden sm:inline">Desconectado</span>
     </div>
 
     <script>

@@ -6,11 +6,16 @@ const { ACTIVO } = require('../../middlewares/trazas');
 const router = express.Router();
 
 // GET /api/presentacion/red
-// Direcciones de esta compu en la red local (ej: http://192.168.0.15:3000).
-// La presentación arma un QR con esto para entrar a la tienda desde el celular.
+// Direcciones para entrar a la tienda desde el celular (la presentación arma un QR con esto).
+// - En Render: la dirección pública del servicio (Render la deja en RENDER_EXTERNAL_URL).
+// - En la compu: las IP de la red local (ej: http://192.168.0.15:3000).
 router.get('/red', (req, res) => {
     if (!ACTIVO) {
-        return res.status(404).json({ error: 'Solo disponible en desarrollo' });
+        return res.status(404).json({ error: 'Solo disponible con el modo en vivo activo' });
+    }
+
+    if (process.env.RENDER_EXTERNAL_URL) {
+        return res.json({ urls: [process.env.RENDER_EXTERNAL_URL] });
     }
 
     const urls = Object.values(os.networkInterfaces())

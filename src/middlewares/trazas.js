@@ -16,8 +16,10 @@ const { broadcast } = require('../websocket');
 const contexto = new AsyncLocalStorage();
 let siguienteId = 1;
 
-// Solo en desarrollo (nunca mandamos estos datos a los navegadores en producción)
-const ACTIVO = process.env.NODE_ENV !== 'production';
+// En desarrollo está siempre activo. En producción solo si se pide a propósito con MODO_EN_VIVO=true
+// (por ejemplo en el deploy de Render, para mostrar el modo en vivo de la presentación).
+// Igual, contraseñas, tokens y cookies se tapan antes de mandar nada.
+const ACTIVO = process.env.NODE_ENV !== 'production' || process.env.MODO_EN_VIVO === 'true';
 
 // Archivos estáticos (css, imágenes, js...) no interesan: tienen extensión en la ruta
 const ES_ARCHIVO = /\.[a-z0-9]+$/i;

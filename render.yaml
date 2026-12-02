@@ -1,0 +1,42 @@
+# Blueprint de Render: la API (Express + EJS + WebSocket) y el dashboard en React.
+# En Render: New → Blueprint → elegir este repo. Los secretos los genera Render, no van en el código.
+services:
+  - type: web
+    name: miecommerce-api
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: BCRYPT_SALT_ROUNDS
+        value: "10"
+      # Modo en vivo de la presentación (trazas por WebSocket) también en el deploy
+      - key: MODO_EN_VIVO
+        value: "true"
+
+  - type: web
+    name: miecommerce-dashboard
+    runtime: static
+    repo: https://github.com/JulioVillegas21/Pweb-React
+    branch: main
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    # React Router: cualquier ruta (/products/5, /presentacion...) la resuelve index.html
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Si Render le pone otro nombre a la API, cambiar esta dirección y volver a desplegar
+      - key: VITE_API_URL
+        value: https://miecommerce-api.onrender.com/api

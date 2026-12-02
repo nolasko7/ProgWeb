@@ -14,8 +14,13 @@
   "author": "",
   "type": "commonjs",
   "main": "app.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "build": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/output.css --minify",
     "dev": "nodemon app.js",
     "tailwind": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/output.css --watch",
     "crear-admin": "node src/db/seed/createAdmin.js",

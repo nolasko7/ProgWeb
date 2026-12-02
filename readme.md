@@ -32,8 +32,22 @@ servidor: método, ruta, status, milisegundos y las consultas SQL que ejecutó. 
 - Para saber qué SQL corresponde a cada petición se usa `AsyncLocalStorage` de Node.
 - El SQL sale de la opción `verbose` de better-sqlite3 (`src/db/connection.js`). Los textos entre comillas
   se tapan con `?` antes de enviarlo, así nunca viajan emails ni hashes.
-- `GET /api/presentacion/red` devuelve las IP de la compu en la red local (para el QR del celular).
-- Con `NODE_ENV=production` no se envía nada.
+- `GET /api/presentacion/red` devuelve las IP de la compu en la red local (para el QR del celular);
+  en Render devuelve la dirección pública del servicio.
+- Con `NODE_ENV=production` no se envía nada, salvo que se active a propósito con `MODO_EN_VIVO=true`
+  (así está en el deploy de Render). Contraseñas, tokens y cookies se tapan siempre.
+
+## Deploy en Render
+
+El archivo `render.yaml` (Blueprint) crea los dos servicios:
+
+- **miecommerce-api** (Web Service, Node): `npm install && npm run build` (genera el CSS de Tailwind) y `npm start`.
+  `SESSION_SECRET` y `JWT_SECRET` los genera Render al azar; `MODO_EN_VIVO=true` deja andar el modo en vivo.
+- **miecommerce-dashboard** (Static Site, repo Pweb-React): `npm install && npm run build`, publica `dist`
+  y redirige todas las rutas a `index.html` (React Router). `VITE_API_URL` apunta a la API.
+
+En el plan gratis el servidor se duerme a los 15 minutos sin uso (la primera petición tarda ~1 minuto) y
+el disco no es permanente: `database.db` vuelve a la versión del repo en cada deploy.
 
 ## Estructura
 
